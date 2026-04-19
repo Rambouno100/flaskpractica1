@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-2xl font-semibold mb-8">{{ categoria }}</h1>
+
+{% if productos %}
+<div class="flex flex-wrap gap-6">
+    {% for p in productos %}
+    <a href="{{ url_for('producto', product_id=p.id) }}"
+        class="w-56 border border-neutral-800 rounded-xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 group flex flex-col">
+        <div class="bg-neutral-900 flex items-center justify-center p-4">
+            <img src="{{ p.imagen }}" alt="{{ p.nombre }}"
+                class="w-full aspect-square object-contain opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300">
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+            <h2 class="text-sm font-medium leading-snug">{{ p.nombre }}</h2>
+            <span class="text-sm font-semibold">S/. {{ p.precio }}</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-neutral-500">No hay productos en esta categoría.</p>
+{% endif %}
+
+<a href="{{ url_for('index') }}" class="inline-block mt-10 text-sm text-neutral-400 hover:text-white">← Volver</a>
+{% endblock %}

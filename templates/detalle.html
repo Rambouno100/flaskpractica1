@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if producto %}
+<div class="flex gap-12">
+    <div class="bg-neutral-900 rounded-xl p-8 w-80 flex items-center justify-center">
+        <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" class="w-full object-contain">
+    </div>
+    <div class="flex flex-col gap-4 justify-center">
+        <p class="text-xs text-neutral-500">{{ producto.categoria }}</p>
+        <h1 class="text-3xl font-semibold">{{ producto.nombre }}</h1>
+        <p class="text-neutral-400 max-w-sm">{{ producto.descripcion }}</p>
+        <p class="text-2xl font-bold">S/. {{ producto.precio }}</p>
+        <a href="{{ url_for('index') }}" class="text-sm text-neutral-400 hover:text-white mt-4">← Volver</a>
+    </div>
+</div>
+{% else %}
+<p class="text-neutral-500">Producto no encontrado.</p>
+<a href="{{ url_for('index') }}" class="text-sm text-neutral-400 hover:text-white mt-4 inline-block">← Volver</a>
+{% endif %}
+{% endblock %}
